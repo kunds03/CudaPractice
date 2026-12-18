@@ -1,3 +1,5 @@
+/*Matrix Multiplication for Square Matrices*/
+
 #include <iostream>
 #include <cuda_runtime.h>
 using std::cout;
@@ -34,9 +36,9 @@ int main(){
 
     //Allocate device memory
     int *d_A, *d_B, *d_C;
-    cudaMalloc((void**)&d_A, size);
-    cudaMalloc((void**)&d_B, size);
-    cudaMalloc((void**)&d_C, size);
+    cudaMalloc(&d_A, size);
+    cudaMalloc(&d_B, size);
+    cudaMalloc(&d_C, size);
 
     //Copy data from host to device
     cudaMemcpy(d_A, h_A, size, cudaMemcpyHostToDevice);
