@@ -1,0 +1,26 @@
+# Compiled executables and binaries
+*.exe
+*.out
+*.app
+
+# Object files and CUDA intermediate files
+*.o
+*.obj
+*.ptx
+*.cubin
+*.fatbin
+
+# Libraries
+*.dll
+*.so
+*.dylib
+*.lib
+*.a
+
+# Build directories (CMake / Visual Studio)
+build/
+x64/
+Debug/
+Release/
+.vs/
+.vscode/
