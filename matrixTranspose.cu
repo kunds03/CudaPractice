@@ -5,11 +5,11 @@
 
 __global__ void transpose(int *A, int *B, int M, int N){
     int rowidx = blockIdx.y * blockDim.y + threadIdx.y;
-    int colidx = blockIdx.x * blockDim.x + threadIdx.y;
+    int colidx = blockIdx.x * blockDim.x + threadIdx.x;
 
     if(rowidx < M && colidx < N){
         for (int i = 0; i < N; i++){
-            B[i * M + colidx] = A[rowidx * N + i];
+            B[i * M + rowidx] = A[rowidx * N + i];
         }
     }
 }

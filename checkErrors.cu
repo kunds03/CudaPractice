@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cuda_runtime.h>
+#include "error_util.cuh"
 using std::cout;
 using std::endl;
 
@@ -12,21 +13,6 @@ __global__ void mulScalar(int* A, int *B, int scalar, int N){
     }
 }
 
-static void check(cudaError_t err, const char* operation = "default"){
-    if (err != cudaSuccess){
-        cout << "Error while executing.reason: " << cudaGetErrorString(err) << " during operation: " << operation << endl;
-        exit(EXIT_FAILURE);
-    }
-    else{
-        cout << "Operation: " << operation << " executed successfully." << endl;
-    }
-
-}
-
-static void check_kernel(const char* operation){
-    check(cudaGetLastError(), operation);
-    check(cudaDeviceSynchronize(), operation);
-}
 int main(){
     int N = 1 << 20; //Bitwise left shift operator; 1 << 20 means 1 * 2^20 = 1048576
     size_t size  = N * sizeof(int);
@@ -52,8 +38,7 @@ int main(){
     const int blocksPerGrid = (N + threadsPerBlock - 1) / threadsPerBlock;
 
     mulScalar<<<blocksPerGrid, threadsPerBlock>>> (d_A, d_B, scalar, N);
-    check_kernel("Kernel mulScalar"); //Checks for errors in kernel launch and synchronizes the device
-
+    check_kernel("Kernel mulScalar");
     cudaMemcpy(h_B, d_B, size, cudaMemcpyDeviceToHost);
 
     //Free device memory
