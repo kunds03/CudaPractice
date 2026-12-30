@@ -15,7 +15,7 @@ __global__ void transpose(int *A, int *B, int M, int N){
 }
 
 
-__global__ void add(int* input1, int* input2, int* result, int N, int M){
+__global__ void matrixAdd(int* input1, int* input2, int* result, int N, int M){
     int rowidx = blockIdx.y * blockDim.y + threadIdx.y;
     int colidx = blockIdx.x * blockDim.x + threadIdx.x;
 
@@ -95,7 +95,7 @@ int main(){
 
 
     //Add the two input matrix and result is in C
-    add<<<blocksPerGrid, threadsPerBlock, 0, streamAdd>>>(d_B, d_B1, d_C, N, M);
+    matrixAdd<<<blocksPerGrid, threadsPerBlock, 0, streamAdd>>>(d_B, d_B1, d_C, N, M);
 
 
 
